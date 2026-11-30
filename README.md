@@ -1,8 +1,8 @@
-# JMSMSGADMIN
+# ZZ_JMSMESSAGEADMIN
 
 Maximo script to browse and delete JMS queue messages.
 
-`JMSMSGADMIN` is a Groovy automation script for IBM Maximo / Maximo Manage. It serves a small web page that lists the integration (MIF) JMS queues configured in Maximo. From there you can count, inspect and delete the messages in each queue, for example to clean up `cqinerr` or check what is stuck in a sequential queue.
+`ZZ_JMSMESSAGEADMIN` is a Jython automation script for IBM Maximo / Maximo Manage. It serves a small web page that lists the integration (MIF) JMS queues configured in Maximo. From there you can count, inspect and delete the messages in each queue, for example to clean up `cqinerr` or check what is stuck in a sequential queue.
 
 ## Features
 
@@ -43,9 +43,9 @@ The JMS classes are called dynamically, so the script works with both `javax.jms
 
 1. In Maximo, open **Automation Scripts** and choose **Create → Script**.
 2. Create the script:
-   - **Script:** `JMSMSGADMIN`
+   - **Script:** `ZZ_JMSMESSAGEADMIN`
    - **Language:** `groovy`
-   - **Source:** the contents of `src/JMSMESSAGEADMIN.groovy`
+   - **Source:** the contents of `src/ZZ_JMSMESSAGEADMIN.py`
 3. Save it and set the script to **Active**.
 4. Restrict who can run it using Maximo's security for automation scripts. The script does no permission checks of its own, and anyone who can run it can delete messages.
 
@@ -54,10 +54,10 @@ The JMS classes are called dynamically, so the script works with both `javax.jms
 While logged in to Maximo, open:
 
 ```
-https://<host>/maximo/api/script/JMSMSGADMIN
+https://<host>/maximo/api/script/ZZ_JMSMESSAGEADMIN
 ```
 
-On older 7.6 systems, use `https://<host>/maximo/oslc/script/JMSMSGADMIN` instead.
+On older 7.6 systems, use `https://<host>/maximo/oslc/script/ZZ_JMSMESSAGEADMIN` instead.
 
 | Parameter | Description |
 |---|---|
