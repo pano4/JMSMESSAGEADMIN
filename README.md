@@ -1,4 +1,4 @@
-# ZZ_JMSMESSAGEADMIN
+# JMS MESSAGE ADMIN
 
 Maximo script to browse and delete JMS queue messages.
 
@@ -6,25 +6,24 @@ Maximo script to browse and delete JMS queue messages.
 
 ## Features
 
-- **Queue list:** shows every queue from `MaxQueueCache`, with its direction (inbound/outbound), type (sequential/continuous), whether it is an error queue, its connection factory and its notification email.
-  - Each column has a filter, and there is also a search box for all columns.
-  - Click a column header to sort by it. Filtering and sorting happen in the browser, without calling the server again.
-  - **Count messages in all queues** counts the messages in every queue (without a selector) and shows the numbers in a *Messages* column, which you can sort and filter (has messages / empty / error).
-  - Each queue also has its own **Count messages** button, which counts just that queue and updates its cell without reloading the page.
+- **Queue list:** shows every Maximo queue, with all properties, allow to count messages
+![Queues](img/queue_list.png "Queues")
+
+
+
 - **Queue page:** shows the total number of messages in the queue (counted straight away, without a selector), the queue's configuration and a query form:
-  - **Count only:** shows how many messages match.
-  - **Selector:** a standard JMS message selector, for example `INTERFACE = 'MXASSETInterface'`.
-  - **Max count:** how many messages to list (`-1` lists all of them).
+![Queue](img/queue.png "Queue")
+
+
 - **Message table:** one row per message, with the JMS headers and a column for every message property (`MEAMessageID`, `INTERFACE`, `SENDER`, …).
-  - Each column has a filter, and a search box covers all columns plus the message body.
-  - Click a column header to sort by it. As with the queue list, this happens in the browser.
-  - **Download** saves the message body as `SENDER_INTERFACE_MEAMessageID.xml`, and **Download displayed messages (zip)** saves all visible messages in one zip file. Both are built in the browser.
-  - **Show message** expands the message body. Gzip/zlib-compressed bodies are unpacked first.
-  - **Delete** removes that one message.
-  - **Delete selected messages** removes the messages you ticked.
-  - **Delete all displayed messages** removes the messages currently shown in the table, and nothing else.
-- Messages are deleted by `JMSMessageID`, so only the messages you picked are removed.
-- Every deletion is written to the Maximo log, with the user name and the message IDs.
+![Messages](img/messages.png "Messages")
+
+- **Message properties and body:** 
+![Message](img/message.png "Message")
+
+
+- Messages are deleted by `JMSMessageID` or a choosed selector
+- Every deletion is written to the Maximo log (in script logger), with the user name and the message IDs.
 
 ## How it works
 
@@ -44,7 +43,7 @@ The JMS classes are called dynamically, so the script works with both `javax.jms
 1. In Maximo, open **Automation Scripts** and choose **Create → Script**.
 2. Create the script:
    - **Script:** `ZZ_JMSMESSAGEADMIN`
-   - **Language:** `groovy`
+   - **Language:** `python`
    - **Source:** the contents of `src/ZZ_JMSMESSAGEADMIN.py`
 3. Save it and set the script to **Active**.
 4. Restrict who can run it using Maximo's security for automation scripts. The script does no permission checks of its own, and anyone who can run it can delete messages.
@@ -58,18 +57,6 @@ https://<host>/maximo/api/script/ZZ_JMSMESSAGEADMIN
 ```
 
 On older 7.6 systems, use `https://<host>/maximo/oslc/script/ZZ_JMSMESSAGEADMIN` instead.
-
-| Parameter | Description |
-|---|---|
-| *(none)* | Shows the list of queues. |
-| `queuename` | The queue's JNDI name, for example `jms/maximo/int/queues/cqinerr`. Opens that queue's page. |
-| `confactname` | The connection factory. The queue list fills it in, and if it's missing the script reads it from the queue's configuration. |
-| `action` | `query`, `deleterow`, `deleteselected` or `deleteall` on a queue page; `countall` on the queue list; `countqueue` (with `queuename`) returns only that queue's count as JSON. |
-| `selector` | A JMS message selector (optional). |
-| `maxcount` | How many messages to list. Defaults to `1`; `-1` lists all. |
-| `countonly` | `true` shows only the number of matching messages. |
-| `resource` | `css` returns only the page's stylesheet and `js` only its JavaScript. The page loads both with its own requests. |
-| `debug` | `1` shows the received request parameters and the query result at the bottom of the page, and writes them to the Maximo log. |
 
 Queries and deletions are sent as form POSTs to the same script URL.
 
